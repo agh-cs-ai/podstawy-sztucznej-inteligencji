@@ -23,8 +23,10 @@ OUT.mkdir(exist_ok=True)
 results = {}
 
 torch.set_num_threads(max(1, torch.get_num_threads()))
-device = torch.device("cpu")
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 print("device:", device)
+if device.type == "cuda":
+    print("gpu:", torch.cuda.get_device_name(0))
 
 IMG_SIZE = 64
 train_transform = transforms.Compose(
@@ -50,7 +52,7 @@ trainset = torchvision.datasets.OxfordIIITPet(
     transform=train_transform,
 )
 trainloader = torch.utils.data.DataLoader(
-    trainset, batch_size=batch_size, shuffle=True, num_workers=2
+    trainset, batch_size=batch_size, shuffle=True, num_workers=0
 )
 testset = torchvision.datasets.OxfordIIITPet(
     root="./data",
@@ -60,7 +62,7 @@ testset = torchvision.datasets.OxfordIIITPet(
     transform=test_transform,
 )
 testloader = torch.utils.data.DataLoader(
-    testset, batch_size=batch_size, shuffle=True, num_workers=2
+    testset, batch_size=batch_size, shuffle=True, num_workers=0
 )
 classes = ("cat", "dog")
 print(f"train {len(trainset)} test {len(testset)}")
@@ -194,8 +196,8 @@ pet_train = torchvision.datasets.OxfordIIITPet(
 pet_test = torchvision.datasets.OxfordIIITPet(
     root="./data", split="test", target_types="category", download=True, transform=test_augs
 )
-train_iter = torch.utils.data.DataLoader(pet_train, batch_size=batch_size, shuffle=True, num_workers=2)
-test_iter = torch.utils.data.DataLoader(pet_test, batch_size=batch_size, shuffle=False, num_workers=2)
+train_iter = torch.utils.data.DataLoader(pet_train, batch_size=batch_size, shuffle=True, num_workers=0)
+test_iter = torch.utils.data.DataLoader(pet_test, batch_size=batch_size, shuffle=False, num_workers=0)
 breed_names = pet_train.classes
 num_classes = len(breed_names)
 print(num_classes, "breeds")
