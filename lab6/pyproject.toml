@@ -1,0 +1,38 @@
+[project]
+name = "basics-of-ai-agh-lab6"
+version = "1.0.0"
+description = "Basics of Artificial Intelligence course at AGH - lab 6: recommender systems"
+authors = []
+requires-python = ">=3.12.5,<3.13"
+
+dependencies = [
+    # general
+    "matplotlib",
+    "numpy",
+    "pandas>=3.0",
+    "pyarrow",  # Parquet files
+    "scikit-learn>=1.8",
+    "torch>=2.8.0",
+    # lab 6 - recommender systems
+    "lenskit>=2026.5",
+    "sentence-transformers>=5",
+]
+
+[dependency-groups]
+# not exported to requirements.txt, it breaks Google Colab
+dev = [
+    "jupyter",
+    "ipywidgets",
+]
+
+# CUDA PyTorch on Linux and Windows (PyPI wheels are CPU-only on Windows; CUDA wheels also work
+# without a GPU, falling back to CPU); PyPI on macOS, where it uses MPS
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu130", marker = "sys_platform != 'darwin'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

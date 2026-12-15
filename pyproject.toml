@@ -4,7 +4,7 @@ version = "1.0.0"
 description = "Basics of Artificial Intelligence course at AGH"
 authors = []
 readme = "README.md"
-requires-python = "==3.12.*"
+requires-python = ">=3.12.5,<3.13"
 
 dependencies = [
     # general
@@ -39,10 +39,10 @@ dependencies = [
     "sentencepiece",  # plT5 tokenizer
     "tensorboard",
     "transformers>=4.46,<5",  # 5.0 removed arguments used in lab 5
-    # lab 6 - reinforcement learning
+    # lab 6 - recommender systems
+    "lenskit>=2026.5",
+    # lab 7 - reinforcement learning
     "numba",
-    # lab 7 - recommender systems
-    "scikit-surprise>=1.1.4",
 ]
 
 [tool.ruff]

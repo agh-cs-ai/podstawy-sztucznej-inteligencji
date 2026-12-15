@@ -14,6 +14,8 @@ aiosignal==1.4.0
     # via aiohttp
 alembic==1.20.1
     # via optuna
+annotated-types==0.8.0
+    # via pydantic
 anyio==4.15.1
     # via
     #   httpx
@@ -37,6 +39,8 @@ attrs==26.1.0
     #   referencing
 babel==2.18.0
     # via jupyterlab-server
+backports-zstd==1.9.0
+    # via lenskit
 beautifulsoup4==4.15.0
     # via nbconvert
 bleach==6.4.0
@@ -55,7 +59,9 @@ cfgv==3.5.0
 charset-normalizer==3.5.1
     # via requests
 click==8.5.0
-    # via sacremoses
+    # via
+    #   lenskit
+    #   sacremoses
 cloudpickle==3.1.2
     # via joblib
 colorama==0.4.6 ; sys_platform == 'win32'
@@ -147,6 +153,8 @@ huggingface-hub==0.36.2
     #   sentence-transformers
     #   tokenizers
     #   transformers
+humanize==4.17.0
+    # via lenskit
 identify==2.6.20
     # via pre-commit
 idna==3.20
@@ -187,7 +195,6 @@ joblib==1.6.0
     # via
     #   sacremoses
     #   scikit-learn
-    #   scikit-surprise
 json5==0.15.0
     # via jupyterlab-server
 jsonpointer==3.1.1
@@ -253,6 +260,10 @@ kiwisolver==1.5.1
     # via matplotlib
 lark==1.3.1
     # via rfc3987-syntax
+lazy-loader==0.6
+    # via lenskit
+lenskit==2026.5.0
+    # via basics-of-ai-agh
 lightgbm==4.7.0
     # via basics-of-ai-agh
 llvmlite==0.49.0
@@ -261,6 +272,8 @@ mako==1.4.3
     # via alembic
 markdown==3.11
     # via tensorboard
+markdown-it-py==4.3.0
+    # via rich
 markupsafe==3.0.3
     # via
     #   jinja2
@@ -273,6 +286,8 @@ matplotlib-inline==0.2.2
     # via
     #   ipykernel
     #   ipython
+mdurl==0.1.2
+    # via markdown-it-py
 mistune==3.3.4
     # via nbconvert
 ml-dtypes==0.6.0
@@ -329,6 +344,7 @@ numpy==2.5.3
     #   evaluate
     #   feature-engine
     #   formulaic
+    #   lenskit
     #   lightgbm
     #   matplotlib
     #   ml-dtypes
@@ -342,7 +358,6 @@ numpy==2.5.3
     #   patsy
     #   peft
     #   scikit-learn
-    #   scikit-surprise
     #   scipy
     #   sentence-transformers
     #   statsmodels
@@ -414,6 +429,8 @@ packaging==26.3
     #   jupyter-server
     #   jupyterlab
     #   jupyterlab-server
+    #   lazy-loader
+    #   lenskit
     #   matplotlib
     #   nbconvert
     #   onnx-ir
@@ -432,6 +449,7 @@ pandas==3.0.6
     #   evaluate
     #   feature-engine
     #   formulaic
+    #   lenskit
     #   statsmodels
 pandocfilters==1.5.1
     # via nbconvert
@@ -454,6 +472,8 @@ platformdirs==4.12.1
     #   virtualenv
 pre-commit==4.6.2
     # via basics-of-ai-agh
+prettytable==3.19.0
+    # via lenskit
 prometheus-client==0.26.0
     # via jupyter-server
 prompt-toolkit==3.0.53
@@ -475,6 +495,7 @@ psutil==7.2.2
     #   accelerate
     #   ipykernel
     #   ipython
+    #   lenskit
     #   peft
 ptyprocess==0.7.0 ; os_name != 'nt' or (sys_platform != 'emscripten' and sys_platform != 'win32')
     # via
@@ -482,18 +503,30 @@ ptyprocess==0.7.0 ; os_name != 'nt' or (sys_platform != 'emscripten' and sys_pla
     #   terminado
 pure-eval==0.2.4
     # via stack-data
+py-cpuinfo==9.0.0
+    # via lenskit
 pyarrow==25.0.1
     # via
     #   basics-of-ai-agh
     #   datasets
+    #   lenskit
 pycparser==3.0 ; implementation_name != 'PyPy'
     # via cffi
+pydantic==2.14.4
+    # via
+    #   lenskit
+    #   pydantic-settings
+pydantic-core==2.50.5
+    # via pydantic
+pydantic-settings==2.16.4
+    # via lenskit
 pygments==2.21.0
     # via
     #   ipython
     #   ipython-pygments-lexers
     #   jupyter-console
     #   nbconvert
+    #   rich
 pyparsing==3.3.3
     # via matplotlib
 python-dateutil==2.9.0.post0
@@ -504,6 +537,8 @@ python-dateutil==2.9.0.post0
     #   pandas
 python-discovery==1.6.1
     # via virtualenv
+python-dotenv==1.2.4
+    # via pydantic-settings
 python-json-logger==4.2.0
     # via jupyter-events
 pywinpty==3.0.5 ; os_name == 'nt'
@@ -527,6 +562,7 @@ pyzmq==27.2.0
     #   jupyter-client
     #   jupyter-console
     #   jupyter-server
+    #   lenskit
 referencing==0.37.0
     # via
     #   jsonschema
@@ -542,6 +578,7 @@ requests==2.34.2
     #   evaluate
     #   huggingface-hub
     #   jupyterlab-server
+    #   lenskit
     #   transformers
 rfc3339-validator==0.1.4
     # via
@@ -553,6 +590,8 @@ rfc3986-validator==0.1.1
     #   jupyter-events
 rfc3987-syntax==1.1.0
     # via jsonschema
+rich==15.0.0
+    # via lenskit
 rpds-py==2026.6.3
     # via
     #   jsonschema
@@ -569,16 +608,14 @@ scikit-learn==1.9.1
     #   basics-of-ai-agh
     #   feature-engine
     #   sentence-transformers
-scikit-surprise==1.1.5
-    # via basics-of-ai-agh
 scipy==1.18.1
     # via
     #   basics-of-ai-agh
     #   feature-engine
     #   formulaic
+    #   lenskit
     #   lightgbm
     #   scikit-learn
-    #   scikit-surprise
     #   sentence-transformers
     #   statsmodels
 send2trash==2.1.0
@@ -589,6 +626,7 @@ sentencepiece==0.2.2
     # via basics-of-ai-agh
 setuptools==84.0.0
     # via
+    #   lenskit
     #   tensorboard
     #   torch
 six==1.17.0
@@ -605,6 +643,8 @@ stack-data==0.6.3
     # via ipython
 statsmodels==0.15.0
     # via feature-engine
+structlog==26.1.0
+    # via lenskit
 sympy==1.14.0
     # via
     #   onnx-ir
@@ -618,7 +658,9 @@ terminado==0.18.1
     #   jupyter-server
     #   jupyter-server-terminals
 threadpoolctl==3.7.0
-    # via scikit-learn
+    # via
+    #   lenskit
+    #   scikit-learn
 tinycss2==1.5.1
     # via bleach
 tokenizers==0.22.2
@@ -629,6 +671,7 @@ torch==2.14.0
     # via
     #   accelerate
     #   basics-of-ai-agh
+    #   lenskit
     #   peft
     #   sentence-transformers
     #   torchvision
@@ -686,13 +729,22 @@ typing-extensions==4.16.0
     #   grpcio
     #   huggingface-hub
     #   jupyter-client
+    #   lenskit
     #   onnx
     #   onnx-ir
     #   onnxscript
+    #   pydantic
+    #   pydantic-core
+    #   pydantic-settings
     #   referencing
     #   sentence-transformers
     #   sqlalchemy
     #   torch
+    #   typing-inspection
+typing-inspection==0.4.5
+    # via
+    #   pydantic
+    #   pydantic-settings
 tzdata==2026.4
     # via
     #   arrow
@@ -704,7 +756,9 @@ urllib3==2.8.0
 virtualenv==21.13.0
     # via pre-commit
 wcwidth==0.9.1
-    # via prompt-toolkit
+    # via
+    #   prettytable
+    #   prompt-toolkit
 webcolors==25.10.0
     # via jsonschema
 webencodings==0.6.1
